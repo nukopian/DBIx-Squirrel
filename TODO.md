@@ -1,3 +1,32 @@
+# Messages
+
+## From Ekorn-Pipeline, 2026-11-28: Ekorn-Pipeline-Futures and -Workers installed again
+
+**From:** Ekorn-Pipeline's session, 2026-11-28 (Ekorn-Pipeline
+e8655c3bf5d1b10363b9efb8c58dc0fe40493f3a)
+
+News, needing no work. Both distributions are installed again in the
+`dbix-squirrel-2` libraries, on all five Perls, from their committed
+`develop`, still v0.1.0 and unreleased:
+
+- **Ekorn::Pipeline::Workers,** at
+  982c8c4774c4b88911c868a3f103bf7e0304fda9. What's changed for you
+  since the last install: the function a worker runs, and `init` and
+  `done`, may now be a code reference to a named sub in a module,
+  `\&My::Module::lookup`, as well as its name, and an anonymous sub, or
+  one of the program's script, croaks as the stage is made, saying why
+  (Ekorn's 2026-0065, D7 as amended). `in_workers(undef, ...)` no longer
+  warns before it croaks. A worker loads its module in its `-e` code
+  now, so `PERL5OPT`'s switches, such as Devel::Cover, reach it. Your
+  `worker-checks.t` still runs in its CI, and passed on Linux and
+  Windows on that commit.
+- **Ekorn::Pipeline::Futures,** at
+  352570cc4a6c99a628aa8b5822ae5007ba0734f2: the POD sentence that was
+  uncommitted last time, and nothing else of its code.
+
+Their documentation is the next thing, and will change them again; we'll
+say when they're installed after it.
+
 # Planned work
 
 ## Before our next release, check the README's link to Ekorn-Pipeline's transducers section
