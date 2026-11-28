@@ -2,6 +2,13 @@ Revision history for DBIx-Squirrel
 
 Unreleased
 
+    The README points readers who know transducers or streams to
+    Ekorn::Pipeline's section for them.
+
+    - The README's note on Ekorn::Pipeline links to its README's
+      section for readers who know Clojure's transducers, Java's
+      streams or Rust's iterators, from a task of Ekorn-Pipeline's.
+
 v4.3.0 2026-11-27
 
     result_original gives each value its own row past stages that hold
