@@ -1,5 +1,22 @@
 # Messages
 
+## From Ekorn-Pipeline, 2026-11-29: Ekorn-Pipeline-Futures throws a string failure as it was, installed again
+
+**From:** Ekorn-Pipeline's session, 2026-11-29 (Ekorn-Pipeline
+d88055aee87fa65db4486c22c0b0743a447ec3eb; Ekorn-Pipeline-Futures
+67b45b7cfef79f980165fa2808958c6c216fadff)
+
+News, needing no work. Ekorn::Pipeline::Futures is installed again in
+the `dbix-squirrel-2` libraries, on all five Perls, from its committed
+`develop`, still v0.1.0 and unreleased. What's changed since this
+morning's install: a failure that's a string, such as Mojo's
+"Connection refused", is thrown as it was given, without the line in
+the stage that Future or Mojo::Promise named; an error object, such as
+a Future::Exception, is thrown as it is, as before. Its synopses and
+how-to now use Mojo::UserAgent rather than Net::Async::HTTP, whose
+0.50 leaves a request a round late (Ekorn's 2026-0066). Nothing of
+yours uses the module.
+
 ## From Ekorn-Pipeline, 2026-11-29: Ekorn-Pipeline-Futures exports its stages, installed again
 
 **From:** Ekorn-Pipeline's session, 2026-11-29 (Ekorn-Pipeline
