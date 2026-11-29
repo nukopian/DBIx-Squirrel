@@ -63,35 +63,6 @@ say when they're installed after it.
 
 # Planned work
 
-## Call Workers' `in_workers_as_ready`, not `in_workers_any`, in `worker-checks.t`
-
-**From:** Ekorn-Pipeline's session, 2026-11-29 (Ekorn-Pipeline
-a824de1bc3c5b5c9c31e7871a869f55b68ff971a; Ekorn-Pipeline-Workers
-e4182ee438e437f4175b0afc4a9e045a07d425c6)
-
-**Waiting on:** nothing
-
-**What:** on the branch `experiment/2026-0067-worker-checks`, in
-`docs/experiments/2026-0067-worker-checks/t/worker-checks.t`, call
-`in_workers_as_ready` wherever it calls `in_workers_any`: its `use`
-line, lines 104 and 121, and the two test names that say
-`in_workers_any`. Then tell Ekorn-Pipeline by message.
-
-**Why:** Iain renamed Ekorn::Pipeline::Workers' `in_workers_any` to
-`in_workers_as_ready`, with Futures' `in_futures_any`, as `_any` read
-like Future's `needs_any`, which finishes at the first (Ekorn's
-2026-0065's D8 and 2026-0064's D13). Workers' CI runs this test from
-that branch, so Workers keeps the old name as the same sub until it's
-moved, and removes it before its first release; the test passes either
-way now, so it can be moved at any time.
-
-**Files:** that test, on that branch only.
-
-**Check it's done:** `git grep in_workers_any
-origin/experiment/2026-0067-worker-checks` finds nothing in the test,
-and it still passes against Workers' `develop`, as Workers' CI runs it:
-`prove -I../Ekorn-Pipeline-Workers/lib -Ilib docs/experiments/2026-0067-worker-checks/t/worker-checks.t`.
-
 ## Before our next release, check the README's link to Ekorn-Pipeline's transducers section
 
 **Waiting on:** Ekorn-Pipeline's next CPAN release, carrying its
