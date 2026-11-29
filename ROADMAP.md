@@ -3,7 +3,7 @@
 What DBIx-Squirrel means to do, and why. [Changes](Changes) says what
 each release did, and the [README](README.md) what it is now.
 
-Last id: 2026-0067.
+Last id: 2026-0068.
 
 Items come in four groups:
 
@@ -45,7 +45,26 @@ Nothing yet.
 
 ## Next
 
-Nothing yet.
+### 2026-0068. Ekorn::Pipeline v0.5.1, which brings Text::CSV
+
+**Size:** XS (1). **Depends on:** Ekorn-Pipeline v0.5.1 on CPAN.
+**Decisions:** D1 settled: raise the floor to v0.5.1.
+[Record](docs/changes/2026-0068-ekorn-v0.5.1.md).
+
+**What:** require Ekorn::Pipeline `>= v0.5.1, < v0.6.0`, drop our
+`recommends 'Text::CSV'` and its comment, and say in the docs that
+Text::CSV comes with Ekorn where they say we recommend it: HOWTO's
+"Write the results to a file", Tooling's `:csv` and REFERENCE's
+Tooling section.
+
+**Why:** Ekorn v0.5.1 requires Text::CSV (Ekorn-Pipeline's 2026-0068),
+so what's built on it needn't name it, and every install of
+DBIx::Squirrel would have working `from_csv` and `to_csv`.
+
+**Done when:** the `cpanfile` and docs say so, `Changes` has the line
+under Unreleased, the manuals are regenerated, and the tests,
+`xt/examples.t`, `xt/manuals.t` and the coverage floors pass against
+v0.5.1, in the minimal CI job too.
 
 ## Later
 
