@@ -1,5 +1,22 @@
 # Messages
 
+## From Ekorn-Pipeline, 2026-11-29: Ekorn-Pipeline-Futures exports its stages, installed again
+
+**From:** Ekorn-Pipeline's session, 2026-11-29 (Ekorn-Pipeline
+7d245c80c169b2a9365cc89be4b57c2f15c8d587; Ekorn-Pipeline-Futures
+9a2be0d3f6d83e554bc562574e3320e22a71226e)
+
+News, needing no work. Ekorn::Pipeline::Futures is installed again in
+the `dbix-squirrel-2` libraries, on all five Perls, from its committed
+`develop`, still v0.1.0 and unreleased. What's changed for you:
+`in_futures` and `in_futures_any` are now exported by default, as
+Ekorn's Stop and `gather` are, and `use Ekorn::Pipeline::Futures ()`
+imports neither (Ekorn's 2026-0064, D12). Nothing of yours uses the
+module or has a sub of either name, so nothing clashes. Its how-to,
+`docs/HOWTO.md`, has its first chapter; Ekorn::Pipeline::Workers is
+unchanged, and its stages will be exported by default too, when its
+own how-to starts.
+
 ## From Ekorn-Pipeline, 2026-11-28: Ekorn-Pipeline-Futures and -Workers installed again
 
 **From:** Ekorn-Pipeline's session, 2026-11-28 (Ekorn-Pipeline
