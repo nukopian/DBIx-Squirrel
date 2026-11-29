@@ -88,7 +88,7 @@ Steps, Done when.
 Newest id first.
 
 - [Ekorn::Pipeline v0.5.1: Text::CSV comes with it](2026-0068-ekorn-v0.5.1.md),
-  roadmap 2026-0068: shipped, unreleased.
+  roadmap 2026-0068: shipped in v4.3.1.
 - [Tests that try to break each promise](2026-0066-promises-tested.md),
   roadmap 2026-0066: shipped, unreleased.
 - [Ekorn::Pipeline v0.5.0: where a value came from](2026-0065-ekorn-v0.5.0.md),

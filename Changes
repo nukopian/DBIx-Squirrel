@@ -2,6 +2,8 @@ Revision history for DBIx-Squirrel
 
 Unreleased
 
+v4.3.1 2026-11-29
+
     Text::CSV comes with Ekorn::Pipeline v0.5.1, now required, and the
     README points readers who know transducers or streams to
     Ekorn::Pipeline's section for them.
