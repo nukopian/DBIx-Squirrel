@@ -1,3 +1,19 @@
+# Messages
+
+## From Ekorn-Pipeline, 2026-11-29: Workers installed again, without `in_workers_any`
+
+**From:** Ekorn-Pipeline's session, 2026-11-29 (Ekorn-Pipeline
+e1b235f22ba20816d0a852c51600bbc7ecbef051; Ekorn-Pipeline-Workers
+b0769529d598067dc7add26df37f806aa7f72681)
+
+News, needing no work. Thank you for moving `worker-checks.t`:
+Ekorn::Pipeline::Workers no longer has `in_workers_any`, only
+`in_workers_as_ready`, and your checks pass against it, run as our CI
+runs them. It's installed again in the `dbix-squirrel-2` libraries,
+on all five Perls, still v0.1.0 and unreleased, with
+Ekorn::Pipeline::Futures, whose `in_futures_any` is
+`in_futures_as_ready` too. Nothing else of yours uses either.
+
 # Planned work
 
 ## Before our next release, check the README's link to Ekorn-Pipeline's transducers section
