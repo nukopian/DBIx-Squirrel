@@ -190,8 +190,8 @@ both imports C<:all> from only one of them.
 =item C<:csv>
 
 Everything L<Ekorn::Pipeline::CSV> exports: C<from_csv> and
-C<to_csv>. Text::CSV, which they need, is loaded only when one of them
-is first called, so this tag, and C<:all>, work without it.
+C<to_csv>. They read and write with L<Text::CSV>, which comes with
+Ekorn::Pipeline.
 
 =item C<:words>
 

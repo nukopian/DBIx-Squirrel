@@ -2128,8 +2128,6 @@ DBIx::Squirrel's own `:rows` and `:context` besides:
 - **JSON.pm's names.** JSON exports a `from_json` and a `to_json` of
   its own, by default, so a module using both imports `:all` or `:json`
   from only one of them, or calls the other's by its full name.
-- **Text::CSV.** `:csv`'s names need it, but load it only when one
-  is first called, so `:csv` and `:all` import without it.
 - **Its own lists.** What each tag holds is the list here, not
   whatever Ekorn::Pipeline::Tooling's tag of the same name holds. A
   name Ekorn::Pipeline adds comes into a tag only in a release of

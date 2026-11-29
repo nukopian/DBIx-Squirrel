@@ -2249,9 +2249,8 @@ print @lines;
 ```
 
 `to_csv` gives how many rows it wrote, not counting the header. It
-needs [Text::CSV](https://metacpan.org/pod/Text::CSV), which
-DBIx::Squirrel recommends, rather than requires; it's loaded only when
-`to_csv` or `from_csv` is called. Rows may be arrays, as here, or
+writes with [Text::CSV](https://metacpan.org/pod/Text::CSV), which
+comes with Ekorn::Pipeline. Rows may be arrays, as here, or
 hashes, written in the header's order. After `as_hash` with columns,
 as in `as_hash(qw(name plays))`, name them in the header too,
 `header => [qw(name plays)]`: `header => 1` names every column the
