@@ -73,3 +73,15 @@ workers, and SQLite locks against concurrent writers. Raised in
 Ekorn-Pipeline's message of 2026-11-28 (Ekorn-Pipeline
 695d3640900ed050d4011cdeb4d16735d994b309); likely split in two when
 planned.
+
+Part of it too: a public way to have our row objects in a worker. A
+row from `results` arrives in a worker with its class's name but none
+of its methods, as a worker is a fresh perl, so Workers' guide sends
+hashes from `iterate` instead, and doesn't use `class_for`, which our
+POD keeps for DBIx::Squirrel's own use. Our checks on
+`experiment/2026-0067-worker-checks` (283a0e2) found that a class made
+in `init`, or a `STORABLE_thaw` hook on our row classes, gives a
+worker working rows, and that a row sent back is a row again; the
+branch's `hook-cost.pl` measures what the hook adds. If we give one,
+the guide can show it (Ekorn-Pipeline's message of 2026-11-29,
+Ekorn-Pipeline 745d8c93bdbe38888dc484875613c3a19fb699cc).
