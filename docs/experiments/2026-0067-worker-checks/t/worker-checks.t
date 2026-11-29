@@ -15,7 +15,7 @@ use lib "$Bin/lib";
 
 use DBIx::Squirrel;
 use DBIx::Squirrel::Tooling  qw(take);
-use Ekorn::Pipeline::Workers qw(in_workers in_workers_any once_per);
+use Ekorn::Pipeline::Workers qw(in_workers in_workers_as_ready once_per);
 use WorkerChecks;
 
 my $dir   = tempdir(CLEANUP => 1);
@@ -101,8 +101,9 @@ subtest '1b. a results row, with init making its class' => sub {
         'a custom ekorn_result_class keeps its methods';
 
     my @any
-        = $dbh->results($sql, in_workers_any(4, 'WorkerChecks::seen', @init))->all;
-    is [sort map { $_->[3] } @any], [sort @names], 'in_workers_any too';
+        = $dbh->results($sql, in_workers_as_ready(4, 'WorkerChecks::seen', @init))
+        ->all;
+    is [sort map { $_->[3] } @any], [sort @names], 'in_workers_as_ready too';
     all_reaped();
 };
 
@@ -118,9 +119,10 @@ subtest '2. rows from iterate: arrays and ekorn_slice hashes' => sub {
             "$what rows arrive as plain ${what}es";
 
         my @any
-            = $dbh->iterate($sql, $attrs, in_workers_any(4, 'WorkerChecks::seen'))->all;
+            = $dbh->iterate($sql, $attrs, in_workers_as_ready(4, 'WorkerChecks::seen'))
+            ->all;
         is [sort { $a <=> $b } map { $_->[5] } @any], \@ids,
-            "$what rows, in_workers_any";
+            "$what rows, in_workers_as_ready";
 
         my @joined = $dbh->iterate(
             $sql, $attrs,
