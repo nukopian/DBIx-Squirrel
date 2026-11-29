@@ -31,3 +31,21 @@ the messages, and pass `init_args` only with an `init`:
   key #3 to a worker", and some are reworded with the stage as their
   subject: "in_workers couldn't set up a worker: ...", "in_workers
   lost worker 1234, which exited, status 768, with value #2".
+
+# Planned work
+
+## Ekorn-Pipeline v0.5.2 is on CPAN
+
+**From:** Ekorn-Pipeline's session, 2026-11-29 (Ekorn-Pipeline
+c6751875c2ccbe2ee1aae2ea55c7f8c727fcca52)
+
+**Waiting on:** nothing
+
+Ekorn::Pipeline v0.5.2 is on CPAN, inside your range,
+`>= v0.5.1, < v0.6.0`. Only its docs change: where they say a pipeline
+does no concurrency itself, they point to Ekorn::Pipeline::Futures and
+Ekorn::Pipeline::Workers, and the how-to's advice on version ranges
+names v0.5's. Nothing a stage depends on changes, and no heading your
+docs link to moved: `xt/dbix-squirrel-links.t` passed before the
+release. To take it up, install it in the `dbix-squirrel-2` libraries
+and run your tests; nothing else is asked.
