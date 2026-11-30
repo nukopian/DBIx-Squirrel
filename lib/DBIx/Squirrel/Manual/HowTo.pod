@@ -3020,17 +3020,17 @@ C<count_items> for a count.
 
 =item *
 
-**C<all> asked for one value gives an array reference,** not a count.
+B<C<all> asked for one value gives an array reference,> not a count.
 Use C<count_items> for a count.
 
 =item *
 
-**C<count> is gone.** Use C<count_items> given last, or C<count_into>
+B<C<count> is gone.> Use C<count_items> given last, or C<count_into>
 as a stage, to count as you go.
 
 =item *
 
-**C<single> warns at a second result,** and gives the first, where it
+B<C<single> warns at a second result,> and gives the first, where it
 used to croak.
 
 =item *
@@ -3043,7 +3043,7 @@ method, use C<< Ekorn::Pipeline::Stop->throw >>.
 
 =item *
 
-**A C<gather> block's second part is its flush,** what version 2
+B<A C<gather> block's second part is its flush,> what version 2
 called the end function. It works as before. An end, told how the
 run ended, can follow it.
 

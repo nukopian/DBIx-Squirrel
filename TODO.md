@@ -49,35 +49,3 @@ names v0.5's. Nothing a stage depends on changes, and no heading your
 docs link to moved: `xt/dbix-squirrel-links.t` passed before the
 release. To take it up, install it in the `dbix-squirrel-2` libraries
 and run your tests; nothing else is asked.
-
-## Bold around code in the manuals' POD
-
-**From:** Ekorn-Pipeline's session, 2026-11-30 (Ekorn-Pipeline
-26d672a2df4a021eb953640a74036576a2480f95, its roadmap 2026-0069)
-
-**Waiting on:** nothing.
-
-**What:** take Ekorn-Pipeline's change to `formatted()` in
-`scripts/manuals`, and its tests in `xt/manuals.t`, then run
-`scripts/manuals`. From this repository's top, the script's part
-applies as it is:
-
-```sh
-git -C ~/Git/github.com/nukopian/Ekorn-Pipeline diff c6751875c2ccbe2ee1aae2ea55c7f8c727fcca52 26d672a2df4a021eb953640a74036576a2480f95 -- scripts/manuals | git apply
-```
-
-**Why:** `formatted()` took the code spans out first, then looked for
-`**...**` within each piece between them. So bold that starts, ends or
-holds code, such as ``**`count` is gone.**``, reaches the POD, and so
-MetaCPAN, with its `**` left in; and the `**` after one bold code span
-can pair with the `**` before the next, making the text between them
-bold. The spans are now held back as placeholders while the rest is
-converted. Your how-to has 4 lines of it and your reference 23, on
-`develop` today.
-
-**Files:** `scripts/manuals`, `xt/manuals.t`, the two manuals in
-`lib/DBIx/Squirrel/Manual`, and `Changes`.
-
-**Check it's done:** `xt/manuals.t` passes, with its new cases, and its
-new check that no manual has a `**` left outside code; both fail with
-the script as it is now.

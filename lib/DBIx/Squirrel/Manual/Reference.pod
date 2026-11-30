@@ -1328,7 +1328,7 @@ query that lost a column shows at once:
 The run's context still names every column the statement has, so a
 stage reading it sees them all.
 
-**C<pluck> reads the statement's columns, not the row's.** After a
+B<C<pluck> reads the statement's columns, not the row's.> After a
 stage that reshapes rows, a name or position for an array row picks
 the wrong field, and says nothing. Make the rows hashes first, with
 C<as_hash>. Then C<pluck> by name reads each hash's own keys:
@@ -3047,7 +3047,7 @@ C<@$it>, or C<@{ $chain }>, gives every result.
 
 =back
 
-**C<|> always gives one value.** Perl calls an operator for one value,
+B<C<|> always gives one value.> Perl calls an operator for one value,
 so a chain ending in C<keep_all> gives an array reference, even
 assigned to an array: C<my @rows = $it | keep_all> has one element. Use
 C<@{ $it | keep_all }>, or give the stages and sink to C<iterate> as
@@ -3339,51 +3339,51 @@ finds there, and what L<Context|/"Context">'s functions give it:
 
 =item B<set-up>
 
-**C<Ekorn::Pipeline::run_context()>:** nothing: the run hasn't read the statement yet
+B<C<Ekorn::Pipeline::run_context()>:> nothing: the run hasn't read the statement yet
 
-**C<result_original>:** C<undef>
+B<C<result_original>:> C<undef>
 
-**C<result_number>:** C<undef>
+B<C<result_number>:> C<undef>
 
 =item a stage's B<step>
 
-**C<Ekorn::Pipeline::run_context()>:** C<statement>, C<columns>, and the C<row> this value came from
+B<C<Ekorn::Pipeline::run_context()>:> C<statement>, C<columns>, and the C<row> this value came from
 
-**C<result_original>:** the row
+B<C<result_original>:> the row
 
-**C<result_number>:** the number of the result being made
+B<C<result_number>:> the number of the result being made
 
 =item a stage's B<flush>
 
-**C<Ekorn::Pipeline::run_context()>:** C<statement> and C<columns>; C<ending()> is true, and the row is no value's
+B<C<Ekorn::Pipeline::run_context()>:> C<statement> and C<columns>; C<ending()> is true, and the row is no value's
 
-**C<result_original>:** C<undef>
+B<C<result_original>:> C<undef>
 
-**C<result_number>:** the number of the first value it gives
+B<C<result_number>:> the number of the first value it gives
 
 =item a sink's B<step>
 
-**C<Ekorn::Pipeline::run_context()>:** C<statement>, C<columns> and C<row>, as for a stage
+B<C<Ekorn::Pipeline::run_context()>:> C<statement>, C<columns> and C<row>, as for a stage
 
-**C<result_original>:** the row
+B<C<result_original>:> the row
 
-**C<result_number>:** the number of the value it's given
+B<C<result_number>:> the number of the value it's given
 
 =item a sink's B<flush>
 
-**C<Ekorn::Pipeline::run_context()>:** as for a stage's flush
+B<C<Ekorn::Pipeline::run_context()>:> as for a stage's flush
 
-**C<result_original>:** C<undef>
+B<C<result_original>:> C<undef>
 
-**C<result_number>:** the results so far, plus one
+B<C<result_number>:> the results so far, plus one
 
 =item an B<end>
 
-**C<Ekorn::Pipeline::run_context()>:** C<statement> and C<columns>; the C<row> is C<undef>
+B<C<Ekorn::Pipeline::run_context()>:> C<statement> and C<columns>; the C<row> is C<undef>
 
-**C<result_original>:** C<undef>
+B<C<result_original>:> C<undef>
 
-**C<result_number>:** C<undef>
+B<C<result_number>:> C<undef>
 
 =back
 
@@ -3788,7 +3788,7 @@ sigil, works as it did.
 
 =over 4
 
-=item **In list context, C<do> returned the row count and the statement handle.**
+=item B<In list context, C<do> returned the row count and the statement handle.>
 
 C<do> returns what the DBI's returns, in any context. Use C<prepare> and C<execute> for the handle.
 
@@ -3810,7 +3810,7 @@ C<results> only.
 
 Stages are at the end of the arguments: C<< $dbh->iterate($sql, @bind_values, @stages) >>.
 
-=item **C<next> put the result in C<$_>**, as in C<< while ($it->next) { say $_->Name } >>.
+=item B<C<next> put the result in C<$_>>, as in C<< while ($it->next) { say $_->Name } >>.
 
 Nothing is put in C<$_>: C<< while (my($row) = $it->next) { say $row->name } >>.
 
@@ -3818,7 +3818,7 @@ Nothing is put in C<$_>: C<< while (my($row) = $it->next) { say $row->name } >>.
 
 The same.
 
-=item **C<count> fetched the rest of the results and returned how many there were in all.**
+=item B<C<count> fetched the rest of the results and returned how many there were in all.>
 
 Gone: give C<count_items> last, as C<< $dbh->iterate($sql, count_items) >>.
 

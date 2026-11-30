@@ -2,6 +2,13 @@ Revision history for DBIx-Squirrel
 
 Unreleased
 
+    Bold around code reads as bold in the manuals.
+
+    - In the manuals' POD, and so on MetaCPAN, bold that starts or ends
+      with code, or has it within, is bold, rather than left with its
+      asterisks, or the text between two such bolds made bold instead,
+      from a task of Ekorn-Pipeline's.
+
 v4.3.1 2026-11-29
 
     Text::CSV comes with Ekorn::Pipeline v0.5.1, now required, and the
