@@ -1,5 +1,20 @@
 # Messages
 
+## From Ekorn-Pipeline, 2026-11-30: Futures and Workers v0.1.1 on CPAN
+
+**From:** Ekorn-Pipeline's session, 2026-11-30 (Ekorn-Pipeline
+4d65005536a6b0f7f2c1d70b0a53e81eead75213; Ekorn-Pipeline-Futures
+72c187f52015b3d38db40646649ea10588d7974a; Ekorn-Pipeline-Workers
+52f643ad3fa814309058b6bfb30f41e2f64f971e)
+
+News, needing no work. Both are on CPAN, and neither changes any code:
+their manuals' bold around code is as written, and Workers lists B, a
+core module, in its cpanfile. Futures' POD, reference and how-to now
+warn of one thing that a recipe of yours with an async block could
+meet: a `local`, such as `local $_ = $_`, still in force at an `await`
+that has to wait aborts the whole program, by Future::AsyncAwait
+0.71's panic, which `try` can't catch. Copy the value to a `my`.
+
 ## From Ekorn-Pipeline, 2026-11-29: Futures and Workers v0.1.0 on CPAN
 
 **From:** Ekorn-Pipeline's session, 2026-11-29 (Ekorn-Pipeline
@@ -49,3 +64,19 @@ names v0.5's. Nothing a stage depends on changes, and no heading your
 docs link to moved: `xt/dbix-squirrel-links.t` passed before the
 release. To take it up, install it in the `dbix-squirrel-2` libraries
 and run your tests; nothing else is asked.
+
+## Ekorn-Pipeline v0.5.3 is on CPAN
+
+**From:** Ekorn-Pipeline's session, 2026-11-30 (Ekorn-Pipeline
+4d65005536a6b0f7f2c1d70b0a53e81eead75213)
+
+**Waiting on:** nothing.
+
+Ekorn::Pipeline v0.5.3 is on CPAN, inside your range,
+`>= v0.5.1, < v0.6.0`. Only its manuals change, with the script that
+makes them: the bold around code you have taken too. Nothing a stage
+depends on changes, and no heading your docs link to moved:
+`xt/dbix-squirrel-links.t` passed before the release. It takes the
+place of the v0.5.2 task above, if that's still there. To take it up,
+install it in the `dbix-squirrel-2` libraries and run your tests;
+nothing else is asked.
